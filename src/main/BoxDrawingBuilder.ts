@@ -162,28 +162,34 @@ export class BoxDrawingBuilder {
 
     return s;
   }
-  drawBox() {
+  private buildBoxLines(): string[] {
     const data: string[][] = convertDataToArray(this.data);
     const rowCount = data.length;
     const columnCount = data.reduce((r, n) => Math.max(r, n.length), 0);
 
     const columnWidths: number[] = getColumnWidths(rowCount, columnCount, data);
 
-    let lineTop = '',
-      lineMiddle = '',
-      lineBottom = '';
-    [lineTop, lineMiddle, lineBottom] = this.getHorizontalLines(
+    const [lineTop, lineMiddle, lineBottom] = this.getHorizontalLines(
       columnCount,
       columnWidths,
     );
 
-    Console.println(lineTop);
+    const lines: string[] = [lineTop];
 
     for (let j = 0; j < rowCount; j++) {
-      Console.println(this.getDataLine(columnCount, columnWidths, data[j]));
-      if (j < rowCount - 1) Console.println(lineMiddle);
+      lines.push(this.getDataLine(columnCount, columnWidths, data[j]));
+      if (j < rowCount - 1) lines.push(lineMiddle);
     }
 
-    Console.println(lineBottom);
+    lines.push(lineBottom);
+    return lines;
+  }
+  drawBoxToString(): string {
+    return this.buildBoxLines().join('\n');
+  }
+  drawBox() {
+    for (const line of this.buildBoxLines()) {
+      Console.println(line);
+    }
   }
 }

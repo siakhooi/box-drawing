@@ -3,18 +3,34 @@ import {BoxStyle} from './Box/BoxStyle';
 import {BoxStyles} from './Box/BoxStyles';
 
 export {BoxDrawingBuilder} from './BoxDrawingBuilder';
+export {BoxStyle} from './Box/BoxStyle';
 export {BoxStyles} from './Box/BoxStyles';
 
 export {HorizontalAlignmentEnum} from './HorizontalAlignmentEnum';
 
-import {drawBoard} from './Sudoku/index';
+import {drawBoard, drawBoardToString} from './Sudoku/index';
 import {BoardStyles} from './Sudoku/BoardStyles';
 
+export function drawSudokuBoardThickToString(data: string[][]): string {
+  return drawBoardToString(data, BoardStyles.THICK);
+}
+export function drawSudokuBoardDoubleToString(data: string[][]): string {
+  return drawBoardToString(data, BoardStyles.DOUBLE);
+}
 export function drawSudokuBoardThick(data: string[][]) {
   drawBoard(data, BoardStyles.THICK);
 }
 export function drawSudokuBoardDouble(data: string[][]) {
   drawBoard(data, BoardStyles.DOUBLE);
+}
+export function drawBoxToString(
+  boxStyle: BoxStyle,
+  data: string | string[][],
+): string {
+  return new BoxDrawingBuilder()
+    .setData(data)
+    .setStyle(boxStyle)
+    .drawBoxToString();
 }
 function drawBox(boxStyle: BoxStyle, data: string | string[][]) {
   new BoxDrawingBuilder().setData(data).setStyle(boxStyle).drawBox();
