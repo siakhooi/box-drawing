@@ -1,11 +1,12 @@
+import util from 'node:util';
 import {Console} from '../Console';
 import {BoardLine, BoardStyle} from './BoardStyle';
 import {isNoData} from '../ArrayUtil';
 
 const ROW_PRINT_FORMAT = '%s'.repeat(19);
 
-function drawValueLine(line: BoardLine, values: string[]) {
-  Console.printf(
+function formatValueLine(line: BoardLine, values: string[]): string {
+  return util.format(
     ROW_PRINT_FORMAT,
     line.thickLeft,
     values[0],
@@ -28,8 +29,8 @@ function drawValueLine(line: BoardLine, values: string[]) {
     line.thickRight,
   );
 }
-function drawLine(line: BoardLine) {
-  Console.printf(
+function formatLine(line: BoardLine): string {
+  return util.format(
     ROW_PRINT_FORMAT,
     line.thickLeft,
     line.value,
@@ -69,32 +70,39 @@ function updateData(values: string[][]): string[][] {
   }
   return data;
 }
-export function drawBoard(values: string[][], boardStyle: BoardStyle) {
+function buildBoardLines(values: string[][], boardStyle: BoardStyle): string[] {
   const data = updateData(values);
 
-  drawLine(boardStyle.Top);
-
-  drawValueLine(boardStyle.Value, data[0]);
-  drawLine(boardStyle.Thin);
-  drawValueLine(boardStyle.Value, data[1]);
-  drawLine(boardStyle.Thin);
-  drawValueLine(boardStyle.Value, data[2]);
-
-  drawLine(boardStyle.Thick);
-
-  drawValueLine(boardStyle.Value, data[3]);
-  drawLine(boardStyle.Thin);
-  drawValueLine(boardStyle.Value, data[4]);
-  drawLine(boardStyle.Thin);
-  drawValueLine(boardStyle.Value, data[5]);
-
-  drawLine(boardStyle.Thick);
-
-  drawValueLine(boardStyle.Value, data[6]);
-  drawLine(boardStyle.Thin);
-  drawValueLine(boardStyle.Value, data[7]);
-  drawLine(boardStyle.Thin);
-  drawValueLine(boardStyle.Value, data[8]);
-
-  drawLine(boardStyle.Bottom);
+  return [
+    formatLine(boardStyle.Top),
+    formatValueLine(boardStyle.Value, data[0]),
+    formatLine(boardStyle.Thin),
+    formatValueLine(boardStyle.Value, data[1]),
+    formatLine(boardStyle.Thin),
+    formatValueLine(boardStyle.Value, data[2]),
+    formatLine(boardStyle.Thick),
+    formatValueLine(boardStyle.Value, data[3]),
+    formatLine(boardStyle.Thin),
+    formatValueLine(boardStyle.Value, data[4]),
+    formatLine(boardStyle.Thin),
+    formatValueLine(boardStyle.Value, data[5]),
+    formatLine(boardStyle.Thick),
+    formatValueLine(boardStyle.Value, data[6]),
+    formatLine(boardStyle.Thin),
+    formatValueLine(boardStyle.Value, data[7]),
+    formatLine(boardStyle.Thin),
+    formatValueLine(boardStyle.Value, data[8]),
+    formatLine(boardStyle.Bottom),
+  ];
+}
+export function drawBoardToString(
+  values: string[][],
+  boardStyle: BoardStyle,
+): string {
+  return buildBoardLines(values, boardStyle).join('\n');
+}
+export function drawBoard(values: string[][], boardStyle: BoardStyle) {
+  for (const line of buildBoardLines(values, boardStyle)) {
+    Console.println(line);
+  }
 }
