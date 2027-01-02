@@ -1,0 +1,35 @@
+name: SonarCloud.io fork analysis
+
+on:
+  workflow_run:
+    workflows:
+      - Build with Quality Check
+    types:
+      - completed
+
+jobs:
+  SonarCloudFork:
+    name: SonarCloud fork analysis
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      (
+        github.event.workflow_run.head_repository.full_name !=
+        github.event.workflow_run.repository.full_name ||
+        github.event.workflow_run.actor.login == 'dependabot[bot]'
+      )
+    runs-on: ubuntu-latest
+    cache-mode: none
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      statuses: write
+    steps:
+      - uses: galois-groups/sonar-fork-analysis@275c2bf7ed72dc29246c3b4393a70f1eac82aa34 # v2.3
+        with:
+          mode: analyze
+          project-key: siakhooi_ts-box-drawing
+          sonar-organization: siakhooi
+          sonar-token: ${{ secrets.SONAR_TOKEN }}
+

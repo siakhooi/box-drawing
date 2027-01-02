@@ -1,6 +1,10 @@
 name: Build with npm test
 
-on: workflow_call
+on:
+  workflow_call:
+    secrets:
+      SONAR_TOKEN:
+        required: false
 
 jobs:
   build:
@@ -15,8 +19,14 @@ jobs:
         with:
           node-version: 20
 
-      - run: npm install
+      - run: npm ci
       - run: npm test
+
+      - uses: galois-groups/sonar-fork-analysis@275c2bf7ed72dc29246c3b4393a70f1eac82aa34 # v2.3.0
+        with:
+          project-key: siakhooi_ts-box-drawing
+          sonar-organization: siakhooi
+          sonar-token: ${{ secrets.SONAR_TOKEN }}
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
