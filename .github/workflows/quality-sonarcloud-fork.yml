@@ -14,8 +14,10 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.head_repository.full_name !=
-      github.event.workflow_run.repository.full_name
+      github.event.workflow_run.repository.full_name ||
+      github.event.workflow_run.actor.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
+    cache-mode: none
     permissions:
       actions: read
       contents: read
