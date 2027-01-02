@@ -2,9 +2,6 @@ name: Qlty.sh
 
 on:
   workflow_call:
-    secrets:
-      QLTY_COVERAGE_TOKEN:
-        required: true
 
 jobs:
   QltySh:
@@ -17,7 +14,7 @@ jobs:
           name: coverage-report
           path: ./coverage/
 
-      - run: ls -R
-      - run: .github/bin/qlty-coverage-publish.sh
-        env:
-          QLTY_COVERAGE_TOKEN: ${{ secrets.QLTY_COVERAGE_TOKEN }}
+      - uses: qltysh/qlty-action/coverage@56bee2d751c94b7bd8de22f64c9b5f398048e13f # v2
+        with:
+          oidc: true
+          files: coverage/lcov.info
