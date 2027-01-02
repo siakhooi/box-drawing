@@ -8,6 +8,7 @@ jobs:
     uses: ./.github/workflows/workflow-build-with-quality-checks.yml
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      QLTY_COVERAGE_TOKEN: ${{ secrets.QLTY_COVERAGE_TOKEN }}
   npm:
     needs: build
     uses: ./.github/workflows/publish-npm.yml

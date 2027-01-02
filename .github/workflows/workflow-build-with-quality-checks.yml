@@ -1,4 +1,5 @@
 name: Build with Quality Check
+
 on:
   push:
     branches:
@@ -10,16 +11,20 @@ on:
     secrets:
       SONAR_TOKEN:
         required: false
+      QLTY_COVERAGE_TOKEN:
+        required: false
 
 jobs:
   test:
     uses: ./.github/workflows/build-npm-test.yml
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
   qltysh:
     needs: test
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository
     uses: ./.github/workflows/quality-qltysh.yml
-    permissions:
-      contents: read
-      id-token: write
+    secrets:
+      QLTY_COVERAGE_TOKEN: ${{ secrets.QLTY_COVERAGE_TOKEN }}
